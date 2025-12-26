@@ -1,0 +1,152 @@
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* Cesium Container - Tam ekran */
+#cesiumContainer {
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  position: relative;
+}
+
+/* Cesium widget override - daha temiz görünüm */
+.cesium-widget {
+  font-family: inherit;
+}
+
+.cesium-widget-credits {
+  display: none !important; /* Credits'i gizle */
+}
+
+.cesium-performance-watchdog {
+  display: none !important; /* Performance warning'i gizle */
+}
+
+/* Loading states */
+.cesium-viewer-loading {
+  background-color: #000;
+}
+
+/* FPS counter styling */
+.cesium-performanceDisplay {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+  color: #00ff00 !important;
+  border: 1px solid #333 !important;
+  border-radius: 3px !important;
+  padding: 5px 8px !important;
+  font-size: 12px !important;
+  font-family: "Courier New", monospace !important;
+}
+
+/* Toolbar ve widget'ları gizle/stillendir */
+.cesium-toolbar {
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 5px;
+}
+
+.cesium-button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.cesium-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Info box styling */
+.cesium-infoBox {
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid #333;
+  border-radius: 5px;
+}
+
+.cesium-infoBox-title {
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+}
+
+/* Loading spinner özelleştirmesi */
+@keyframes cesium-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .cesium-performanceDisplay {
+    font-size: 10px !important;
+    padding: 3px 5px !important;
+  }
+}
+
+/* Dark theme optimizations */
+.cesium-timeline-main {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.cesium-animation-svg {
+  filter: invert(1);
+}
+
+/* Smooth transitions */
+.cesium-widget,
+.cesium-widget canvas {
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Performance optimizations */
+.cesium-widget canvas {
+  image-rendering: optimizeSpeed;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: optimize-contrast;
+}
+
+/* Hide unnecessary elements */
+.cesium-cesiumInspector,
+.cesium-cesiumInspector-button,
+.cesium-viewer-timelineContainer,
+.cesium-viewer-animationContainer,
+.cesium-viewer-bottomContainer {
+  display: none !important;
+}
+
+/* Custom scrollbar for any overflow areas */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
